@@ -1,0 +1,10 @@
+{
+  "name": "pdfjs-example-assets",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "phoenix": "file:../deps/phoenix",
+    "phoenix_live_view": "file:../deps/phoenix_live_view",
+    "pdfjs_live_view": "file:../../../"
+  }
+}
