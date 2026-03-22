@@ -18,6 +18,7 @@ defmodule PdfjsExampleWeb.Router do
     pipe_through :browser
 
     live "/", PdfLive
+    live "/viewer", PdfViewerLive
   end
 
   scope "/api", PdfjsExampleWeb do
