@@ -39,9 +39,27 @@ defmodule PdfjsExample.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.8.5"},
-      {:phoenix_live_view, "~> 1.0"},
-      {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
+      {:phoenix, github: "phoenixframework/phoenix", tag: "v1.8.5", override: true},
+      {:phoenix_live_view, github: "phoenixframework/phoenix_live_view", tag: "v1.1.27", override: true},
+      {:phoenix_html, github: "phoenixframework/phoenix_html", tag: "v4.3.0", override: true},
+      {:phoenix_pubsub, github: "phoenixframework/phoenix_pubsub", tag: "v2.2.0", override: true},
+      {:phoenix_template, github: "phoenixframework/phoenix_template", tag: "v1.0.4", override: true},
+      {:plug, github: "elixir-plug/plug", tag: "v1.19.1", override: true},
+      {:plug_crypto, github: "elixir-plug/plug_crypto", tag: "v2.1.1", override: true},
+      {:bandit, github: "mtrudel/bandit", tag: "1.10.3", override: true},
+      {:thousand_island, github: "mtrudel/thousand_island", tag: "1.4.3", override: true},
+      {:websock, github: "phoenixframework/websock", tag: "0.5.3", override: true},
+      {:websock_adapter, github: "phoenixframework/websock_adapter", tag: "0.5.9", override: true},
+      {:jason, github: "michalmuskala/jason", tag: "v1.4.4", override: true},
+      {:mime, github: "elixir-plug/mime", tag: "v2.0.7", override: true},
+      {:telemetry, github: "beam-telemetry/telemetry", tag: "v1.4.1", override: true},
+      {:telemetry_metrics, github: "beam-telemetry/telemetry_metrics", tag: "v1.1.0", override: true},
+      {:telemetry_poller, github: "beam-telemetry/telemetry_poller", tag: "v1.3.0", override: true},
+      {:dns_cluster, github: "phoenixframework/dns_cluster", tag: "v0.2.0", override: true},
+      {:nimble_pool, github: "dashbitco/nimble_pool", tag: "v1.1.0", override: true},
+      {:hpax, github: "elixir-mint/hpax", tag: "v1.0.3", override: true},
+      {:tailwind, github: "phoenixframework/tailwind", tag: "v0.4.1", runtime: Mix.env() == :dev, override: true},
+      {:bun, github: "crbelaus/bun", tag: "v2.0.0", override: true},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
@@ -49,12 +67,6 @@ defmodule PdfjsExample.MixProject do
        app: false,
        compile: false,
        depth: 1},
-      {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"},
-      {:bun, "~> 2.0"},
       {:pdfjs_live_view, path: "../../"}
     ]
   end
