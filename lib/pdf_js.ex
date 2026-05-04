@@ -34,12 +34,6 @@ defmodule PDFJs do
 
       <PDFJs.render id="pdf-viewer" url="https://arxiv.org/pdf/2306.06391" />
 
-      <PDFJs.render
-        id="invoice"
-        class="border shadow"
-        url={~p"/invoices/#{@invoice.id}.pdf"}
-      />
-
   ## Client-side requirements
 
   The colocated hook imports `pdfjs-dist` and `pdfjs-dist/build/pdf.worker.mjs`,
