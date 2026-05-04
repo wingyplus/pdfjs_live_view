@@ -5,6 +5,47 @@ defmodule PDFJs do
 
   use Phoenix.Component
 
+  @doc """
+  Renders a PDF document inside a `<div>` wrapper.
+
+  The component emits a wrapper element together with a colocated
+  [LiveView hook](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.ColocatedHook.html)
+  that loads [PDF.js](https://mozilla.github.io/pdf.js) on the client. When the
+  hook mounts, it fetches the document at `:url`, then renders every page into
+  its own `<canvas>` element appended to the wrapper. Canvases are scaled by
+  `window.devicePixelRatio` so the output stays crisp on HiDPI displays, and the
+  base PDF.js viewport is rendered at a `1.5` zoom factor.
+
+  Because rendering happens in the browser, the page count is not known at
+  render time on the server: the wrapper starts empty and is populated
+  asynchronously once the document has been downloaded and decoded.
+
+  ## Attributes
+
+    * `:id` (`:string`, required) - the DOM id of the wrapper element. Required
+      by Phoenix LiveView so the hook can be attached.
+    * `:url` (`:string`, required) - the PDF source. Accepts either a URL that
+      PDF.js can fetch (subject to CORS) or a `data:` URL containing
+      base64-encoded PDF bytes.
+    * `:class` (`:any`, default: `nil`) - optional CSS class applied to the
+      wrapper element so callers can style the layout of the rendered pages.
+
+  ## Examples
+
+      <PDFJs.render id="pdf-viewer" url="https://arxiv.org/pdf/2306.06391" />
+
+      <PDFJs.render
+        id="invoice"
+        class="border shadow"
+        url={~p"/invoices/#{@invoice.id}.pdf"}
+      />
+
+  ## Client-side requirements
+
+  The colocated hook imports `pdfjs-dist` and `pdfjs-dist/build/pdf.worker.mjs`,
+  so the host application's JavaScript bundle must be able to resolve those
+  modules (for example by adding `pdfjs-dist` to `assets/package.json`).
+  """
   attr :id, :string, required: true, doc: "The id of the wrapper element."
   attr :class, :any, default: nil, doc: "CSS class for decorating a wrapper element."
   attr :url, :string, required: true, doc: "The PDF URL to render, it can be URL or base64 encoded."
